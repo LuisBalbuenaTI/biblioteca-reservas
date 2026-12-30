@@ -1,0 +1,90 @@
+<form [formRoot]="clientForm.$form" class="example-container" (submit)="operate()">
+
+    <mat-form-field >
+        <mat-label>ID</mat-label>
+        <input matInput placeholder="Id" [formField]="clientForm.$form.idClient" >
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>NOMBRES</mat-label>
+        <input matInput placeholder="Nombres" [formField]="clientForm.$form.firstName">
+        @if (clientForm.$form.firstName().errors().some(error => error.kind === 'required') && clientForm.$form.firstName().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (clientForm.$form.firstName().errors().some(error => error.kind === 'maxLength') && clientForm.$form.firstName().touched()) {
+            <small class="invalid">Máximo 70 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>APELLIDOS</mat-label>
+        <input matInput placeholder="Apellidos" [formField]="clientForm.$form.lastName">
+        @if (clientForm.$form.lastName().errors().some(error => error.kind === 'required') && clientForm.$form.lastName().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (clientForm.$form.lastName().errors().some(error => error.kind === 'maxLength') && clientForm.$form.lastName().touched()) {
+            <small class="invalid">Máximo 70 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>DNI</mat-label>
+        <input matInput placeholder="DNI" [formField]="clientForm.$form.dni">
+        @if (clientForm.$form.dni().errors().some(error => error.kind === 'required') && clientForm.$form.dni().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (clientForm.$form.dni().errors().some(error => error.kind === 'minLength' || error.kind === 'maxLength') && clientForm.$form.dni().touched()) {
+            <small class="invalid">Debe tener 8 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>DIRECCIÓN</mat-label>
+        <input matInput placeholder="Dirección" [formField]="clientForm.$form.address">
+        @if (clientForm.$form.address().errors().some(error => error.kind === 'maxLength') && clientForm.$form.address().touched()) {
+            <small class="invalid">Máximo 150 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>TELÉFONO</mat-label>
+        <input matInput placeholder="Teléfono" [formField]="clientForm.$form.phone">
+        @if (clientForm.$form.phone().errors().some(error => error.kind === 'required') && clientForm.$form.phone().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (clientForm.$form.phone().errors().some(error => error.kind === 'minLength' || error.kind === 'maxLength') && clientForm.$form.phone().touched()) {
+            <small class="invalid">Debe tener 9 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>CORREO</mat-label>
+        <input matInput type="email" placeholder="Correo" [formField]="clientForm.$form.email">
+        @if (clientForm.$form.email().errors().some(error => error.kind === 'required') && clientForm.$form.email().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (clientForm.$form.email().errors().some(error => error.kind === 'maxLength') && clientForm.$form.email().touched()) {
+            <small class="invalid">Máximo 55 caracteres</small>
+        }
+
+        @if (clientForm.$form.email().errors().some(error => error.kind === 'email') && clientForm.$form.email().touched()) {
+            <small class="invalid">Correo no válido</small>
+        }
+    </mat-form-field>
+
+    <button mat-flat-button type="submit" [disabled]="clientForm.isInvalid()">
+        <span>Guardar</span>
+        <mat-icon>done</mat-icon>
+    </button>
+
+    <button mat-flat-button type="button" class="cancel-button" routerLink="/pages/client">
+        <span>Cancelar</span>
+        <mat-icon>cancel</mat-icon>
+    </button>
+
+</form>

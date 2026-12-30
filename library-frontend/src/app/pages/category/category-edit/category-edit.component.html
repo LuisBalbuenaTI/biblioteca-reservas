@@ -1,0 +1,44 @@
+<form [formRoot]="categoryForm.$form" class="example-container" (submit)="operate()">
+
+    <mat-form-field >
+        <mat-label>ID</mat-label>
+        <input matInput placeholder="Id" [formField]="categoryForm.$form.idCategory" >
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>NOMBRE</mat-label>
+        <input matInput placeholder="Nombre" [formField]="categoryForm.$form.name">
+        @if (categoryForm.$form.name().errors().some(error => error.kind === 'required') && categoryForm.$form.name().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (categoryForm.$form.name().errors().some(error => error.kind === 'minLength') && categoryForm.$form.name().touched()) {
+            <small class="invalid">Mínimo 3 caracteres</small>
+        }
+
+        @if (categoryForm.$form.name().errors().some(error => error.kind === 'maxLength') && categoryForm.$form.name().touched()) {
+            <small class="invalid">Máximo 50 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>DESCRIPCIÓN</mat-label>
+        <input matInput placeholder="Descripción" [formField]="categoryForm.$form.description">
+        @if (categoryForm.$form.description().errors().some(error => error.kind === 'maxLength') && categoryForm.$form.description().touched()) {
+            <small class="invalid">Máximo 150 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-checkbox [formField]="categoryForm.$form.enabled">ACTIVA</mat-checkbox>
+
+    <button mat-flat-button type="submit" [disabled]="categoryForm.isInvalid()">
+        <span>Guardar</span>
+        <mat-icon>done</mat-icon>
+    </button>
+
+    <button mat-flat-button type="button" class="cancel-button" routerLink="/pages/category">
+        <span>Cancelar</span>
+        <mat-icon>cancel</mat-icon>
+    </button>
+
+</form>

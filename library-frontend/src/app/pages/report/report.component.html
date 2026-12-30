@@ -1,0 +1,9 @@
+<button mat-flat-button (click)="change('line')">Líneas</button>
+<button mat-flat-button (click)="change('bar')">Barras</button>
+<button mat-flat-button (click)="change('doughnut')">Dona</button>
+<button mat-flat-button (click)="change('radar')">Radar</button>
+<button mat-flat-button (click)="change('pie')">Torta</button>
+
+<div [hidden]="!$chart()">
+    <canvas id="canvas"></canvas>
+</div>

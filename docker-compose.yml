@@ -1,0 +1,16 @@
+# PostgreSQL local para el backend:  docker compose up -d
+services:
+  db:
+    image: postgres:17
+    container_name: library-db
+    environment:
+      POSTGRES_DB: library
+      POSTGRES_USER: ${DB_USERNAME:-library}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-library}
+    ports:
+      - "5432:5432"
+    volumes:
+      - library-data:/var/lib/postgresql/data
+
+volumes:
+  library-data:

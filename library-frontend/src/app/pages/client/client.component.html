@@ -1,0 +1,76 @@
+<router-outlet></router-outlet>
+
+<mat-form-field>
+  <mat-label>Filtrar</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Ej. texto" #input>
+</mat-form-field>
+
+<div class="mat-shadow-2">
+  <table mat-table [dataSource]="dataSource" matSort>
+
+    <ng-container matColumnDef="idClient">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let row"> {{row.idClient}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="firstName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> NOMBRES </th>
+      <td mat-cell *matCellDef="let row"> {{row.firstName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="lastName">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> APELLIDOS </th>
+      <td mat-cell *matCellDef="let row"> {{row.lastName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="dni">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> DNI </th>
+      <td mat-cell *matCellDef="let row"> {{row.dni}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> TELÉFONO </th>
+      <td mat-cell *matCellDef="let row"> {{row.phone}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> CORREO </th>
+      <td mat-cell *matCellDef="let row"> {{row.email}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ACCIONES </th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-flat-button [routerLink]="['edit', row.idClient]">
+            <span>Editar</span>
+            <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-flat-button class="cancel-button" (click)="delete(row.idClient)" >
+           <span>Eliminar</span>
+           <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <!-- Fila mostrada cuando no hay datos que coincidan con el filtro -->
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="7">Sin datos para el filtro "{{input.value}}"</td>
+    </tr>
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[3, 10, 25, 100]" aria-label="Páginas de clientes"
+    [length]="$totalElements()"
+    [pageSize]="$pageRequest().size"
+    (page)="changePage($event)"
+    >
+  </mat-paginator>
+
+  <button mat-fab style="float: right;" routerLink="/pages/client/new" aria-label="Nuevo cliente">
+    <mat-icon>add</mat-icon>
+  </button>
+</div>

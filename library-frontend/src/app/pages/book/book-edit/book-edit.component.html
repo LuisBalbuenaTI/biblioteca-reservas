@@ -1,0 +1,96 @@
+<form [formRoot]="bookForm.$form" (submit)="operate()">
+
+  <h2 mat-dialog-title>{{ $isEdit() ? 'Editar libro' : 'Nuevo libro' }}</h2>
+
+  <mat-dialog-content class="example-container">
+
+    <mat-form-field >
+        <mat-label>ID</mat-label>
+        <input matInput placeholder="Id" [formField]="bookForm.$form.idBook" >
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>CATEGORÍA</mat-label>
+        <mat-select [formField]="bookForm.$form.idCategory">
+            @for (item of $categories(); track item.idCategory) {
+                <mat-option [value]="item.idCategory">{{ item.name }}</mat-option>
+            }
+        </mat-select>
+        @if (bookForm.$form.idCategory().errors().some(error => error.kind === 'required') && bookForm.$form.idCategory().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>TÍTULO</mat-label>
+        <input matInput placeholder="Título" [formField]="bookForm.$form.title">
+        @if (bookForm.$form.title().errors().some(error => error.kind === 'required') && bookForm.$form.title().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (bookForm.$form.title().errors().some(error => error.kind === 'maxLength') && bookForm.$form.title().touched()) {
+            <small class="invalid">Máximo 150 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>AUTOR</mat-label>
+        <input matInput placeholder="Autor" [formField]="bookForm.$form.author">
+        @if (bookForm.$form.author().errors().some(error => error.kind === 'required') && bookForm.$form.author().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (bookForm.$form.author().errors().some(error => error.kind === 'maxLength') && bookForm.$form.author().touched()) {
+            <small class="invalid">Máximo 100 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>ISBN</mat-label>
+        <input matInput placeholder="ISBN" [formField]="bookForm.$form.isbn">
+        @if (bookForm.$form.isbn().errors().some(error => error.kind === 'required') && bookForm.$form.isbn().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (bookForm.$form.isbn().errors().some(error => error.kind === 'minLength') && bookForm.$form.isbn().touched()) {
+            <small class="invalid">Mínimo 10 caracteres</small>
+        }
+
+        @if (bookForm.$form.isbn().errors().some(error => error.kind === 'maxLength') && bookForm.$form.isbn().touched()) {
+            <small class="invalid">Máximo 20 caracteres</small>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>AÑO DE PUBLICACIÓN</mat-label>
+        <input matInput type="number" placeholder="Año de publicación" [formField]="bookForm.$form.publicationYear">
+        @if (bookForm.$form.publicationYear().errors().some(error => error.kind === 'required') && bookForm.$form.publicationYear().touched()) {
+            <small class="invalid">Es obligatorio</small>
+        }
+
+        @if (bookForm.$form.publicationYear().errors().some(error => error.kind === 'min') && bookForm.$form.publicationYear().touched()) {
+            <small class="invalid">Mínimo 1000</small>
+        }
+
+        @if (bookForm.$form.publicationYear().errors().some(error => error.kind === 'max') && bookForm.$form.publicationYear().touched()) {
+            <small class="invalid">Máximo 2100</small>
+        }
+    </mat-form-field>
+
+    <mat-checkbox [formField]="bookForm.$form.available">DISPONIBLE</mat-checkbox>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-flat-button type="button" class="cancel-button" [mat-dialog-close]="false">
+        <span>Cancelar</span>
+        <mat-icon>cancel</mat-icon>
+    </button>
+
+    <button mat-flat-button type="submit" [disabled]="bookForm.isInvalid()">
+        <span>Guardar</span>
+        <mat-icon>done</mat-icon>
+    </button>
+  </mat-dialog-actions>
+
+</form>

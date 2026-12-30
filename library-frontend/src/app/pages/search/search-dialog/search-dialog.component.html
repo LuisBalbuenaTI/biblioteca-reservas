@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>Reserva {{ reservation.idReservation }}</h2>
+
+<mat-dialog-content>
+    <p>
+        <strong>Cliente:</strong> {{ reservation.client?.firstName }} {{ reservation.client?.lastName }}<br>
+        <strong>DNI:</strong> {{ reservation.client?.dni }}<br>
+        <strong>Fecha:</strong> {{ reservation.reservationDate | date:'dd/MM/yyyy HH:mm' }}
+    </p>
+
+    <h3>Libros</h3>
+    <mat-list>
+        @for (detail of reservation.details; track $index) {
+            <mat-list-item>
+                <mat-icon matListItemIcon aria-hidden="true">menu_book</mat-icon>
+                <span matListItemTitle>{{ detail.book?.title }}</span>
+                <span matListItemLine>{{ detail.book?.author }} - {{ detail.book?.categoryName }}</span>
+            </mat-list-item>
+        } @empty {
+            <mat-list-item>Sin libros</mat-list-item>
+        }
+    </mat-list>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close cdkFocusInitial>Cerrar</button>
+</mat-dialog-actions>

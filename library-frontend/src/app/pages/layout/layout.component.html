@@ -1,0 +1,59 @@
+<div class="example-container">
+    <mat-toolbar class="example-toolbar">
+        <button mat-icon-button (click)="sidenav.toggle()" aria-label="Menú">
+            @if (!sidenav.opened) {
+                <mat-icon>menu</mat-icon>
+            }@else {
+                <mat-icon>close</mat-icon>
+            }
+        </button>
+
+        <img src="logo.svg" width="36" height="36" alt="" class="logo">
+        <span>BIBLIOTECA</span>
+
+        <span class="example-spacer"></span>
+
+    </mat-toolbar>
+
+    <mat-sidenav-container class="example-sidenav-container">
+        <mat-sidenav #sidenav style="width: 250px" mode="push" >
+
+            <img src="logo.svg" width="96" height="96" alt="Logo de la biblioteca" class="menu-logo">
+            <mat-nav-list (click)="sidenav.close()">
+                <a mat-list-item routerLink="/pages/reservation" routerLinkActive="active">
+                    <mat-icon matListItemIcon>bookmark</mat-icon>
+                    <span matListItemTitle>Reservas</span>
+                </a>
+                <a mat-list-item routerLink="/pages/search" routerLinkActive="active">
+                    <mat-icon matListItemIcon>search</mat-icon>
+                    <span matListItemTitle>Buscar</span>
+                </a>
+                <a mat-list-item routerLink="/pages/reservation-wizard" routerLinkActive="active">
+                    <mat-icon matListItemIcon>view_carousel</mat-icon>
+                    <span matListItemTitle>Registrar reserva</span>
+                </a>
+                <a mat-list-item routerLink="/pages/category" routerLinkActive="active">
+                    <mat-icon matListItemIcon>category</mat-icon>
+                    <span matListItemTitle>Categorías</span>
+                </a>
+                <a mat-list-item routerLink="/pages/book" routerLinkActive="active">
+                    <mat-icon matListItemIcon>menu_book</mat-icon>
+                    <span matListItemTitle>Libros</span>
+                </a>
+                <a mat-list-item routerLink="/pages/client" routerLinkActive="active">
+                    <mat-icon matListItemIcon>accessibility</mat-icon>
+                    <span matListItemTitle>Clientes</span>
+                </a>
+                <a mat-list-item routerLink="/pages/report" routerLinkActive="active">
+                    <mat-icon matListItemIcon>assessment</mat-icon>
+                    <span matListItemTitle>Reporte</span>
+                </a>
+            </mat-nav-list>
+        </mat-sidenav>
+
+        <mat-sidenav-content>
+            <router-outlet></router-outlet>
+        </mat-sidenav-content>
+
+    </mat-sidenav-container>
+</div>

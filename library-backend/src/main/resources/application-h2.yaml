@@ -1,0 +1,7 @@
+# Perfil para probar sin PostgreSQL:  ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:library;DB_CLOSE_DELAY=-1
+    username: sa
+    password:

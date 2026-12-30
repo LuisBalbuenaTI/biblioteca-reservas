@@ -1,0 +1,97 @@
+<mat-stepper linear #stepper class="wizard">
+
+    <!-- PASO 1: cliente, fecha y libros -->
+    <mat-step [completed]="$step1Completed()">
+        <ng-template matStepLabel>Datos</ng-template>
+
+        <div class="step-container">
+            <mat-form-field>
+                <mat-label>CLIENTE</mat-label>
+                <mat-select [formField]="wizardForm.$form.idClient">
+                    @for (client of $clients(); track client.idClient) {
+                        <mat-option [value]="client.idClient">{{ client.firstName }} {{ client.lastName }} - {{ client.dni }}</mat-option>
+                    }
+                </mat-select>
+                @if (wizardForm.$form.idClient().errors().some(error => error.kind === 'required') && wizardForm.$form.idClient().touched()) {
+                    <small class="invalid">Es obligatorio</small>
+                }
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>FECHA DE RESERVA</mat-label>
+                <input matInput [matDatepicker]="picker" [min]="minDate" [formField]="wizardForm.$form.reservationDate">
+                <mat-hint>DD/MM/AAAA</mat-hint>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                @if (wizardForm.$form.reservationDate().errors().some(error => error.kind === 'required') && wizardForm.$form.reservationDate().touched()) {
+                    <small class="invalid">Es obligatorio</small>
+                }
+            </mat-form-field>
+
+            <!-- Libros: autocomplete + lista -->
+            <div class="row">
+                <mat-form-field>
+                    <mat-label>LIBRO</mat-label>
+                    <input #bookInput matInput placeholder="Busca por título o autor" [matAutocomplete]="auto" (input)="onBookInput($event)">
+                    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayBook" (optionSelected)="onBookSelected($event)">
+                        @for (book of $filteredBooks(); track book.idBook) {
+                            <mat-option [value]="book">{{ book.title }} - {{ book.author }}</mat-option>
+                        }
+                    </mat-autocomplete>
+                </mat-form-field>
+
+                <button mat-flat-button type="button" (click)="addBook()" [disabled]="!$bookCandidate()">
+                    <span>Agregar libro</span>
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+
+            <mat-list>
+                @for (book of $selectedBooks(); track book.idBook) {
+                    <mat-list-item>
+                        <span matListItemTitle>{{ book.title }}</span>
+                        <span matListItemLine>{{ book.author }} - {{ book.categoryName }}</span>
+                        <button matListItemMeta mat-icon-button type="button" (click)="removeBook(book.idBook)" [attr.aria-label]="'Quitar libro ' + book.title">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </mat-list-item>
+                } @empty {
+                    <p class="empty">Aún no hay libros (se requiere al menos uno)</p>
+                }
+            </mat-list>
+
+            <div class="actions">
+                <button mat-flat-button type="button" matStepperNext [disabled]="!$step1Completed()">
+                    <span>Siguiente</span>
+                    <mat-icon>navigate_next</mat-icon>
+                </button>
+            </div>
+        </div>
+    </mat-step>
+
+    <!-- PASO 2: revision y guardado -->
+    <mat-step>
+        <ng-template matStepLabel>Revisión</ng-template>
+
+        <dl class="review">
+            <dt>Cliente</dt>
+            <dd>{{ $selectedClient()?.firstName }} {{ $selectedClient()?.lastName }}</dd>
+            <dt>Fecha</dt>
+            <dd>{{ wizardForm.$model().reservationDate | date: 'dd/MM/yyyy' }}</dd>
+            <dt>Libros</dt>
+            <dd>{{ $selectedBooks().length }}</dd>
+        </dl>
+
+        <div class="actions">
+            <button mat-flat-button type="button" matStepperPrevious>
+                <mat-icon>navigate_before</mat-icon>
+                <span>Atrás</span>
+            </button>
+            <button mat-flat-button type="button" (click)="save()" [disabled]="!$step1Completed()">
+                <span>Guardar</span>
+                <mat-icon>done</mat-icon>
+            </button>
+        </div>
+    </mat-step>
+
+</mat-stepper>
